@@ -9,7 +9,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atma:wght@500;600&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -132,6 +132,26 @@ h1,h2 {
   font-size: clamp(2.5rem,8vw,5rem);
   margin: 20px 0 5px;
   color: #91649f;
+}
+
+.welcome-card h2 {
+  font-size: clamp(1.6rem,5vw,2.4rem);
+  color: #8666bd;
+  margin-top: 8px;
+}
+
+.corner-note {
+  position: absolute;
+  bottom: 22px;
+  left: 24px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.45rem;
+  color: #91649f;
+  background: rgba(255,255,255,.65);
+  border: 1px solid rgba(255,255,255,.9);
+  padding: 2px 16px 5px;
+  border-radius: 30px;
+  box-shadow: 0 6px 20px rgba(137,100,165,.1);
 }
 
 .welcome-card .script {
@@ -269,20 +289,78 @@ h1,h2 {
 
 .message-box {
   width: min(650px,100%);
-  padding: 30px;
+  padding: 35px 32px;
   margin-top: 15px;
-  line-height: 2;
+  line-height: 1.95;
+  text-align: left;
   animation: appear .8s ease both;
 }
 
 .message-box h3 {
   font-family: 'Great Vibes',cursive;
-  font-size: 2.5rem;
+  font-size: 2.6rem;
   color: #b16ba2;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  text-align: center;
 }
 
 .message-box p { font-size: 1rem; }
+
+.letter-signoff {
+  margin-top: 24px;
+  text-align: right;
+  color: #8666bd;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.letter-signoff .script {
+  font-size: 2.2rem;
+}
+
+#letter-section {
+  font-family: 'Hind Siliguri', 'Nunito', sans-serif;
+}
+
+#letter-section .eyebrow {
+  letter-spacing: 1px;
+  font-size: .95rem;
+}
+
+#letter-section .section-heading {
+  font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+}
+
+#letter-section .letter span,
+#letter-section .message-box h3,
+.bn-script {
+  font-family: 'Atma', 'Hind Siliguri', cursive;
+}
+
+#letter-section .letter span {
+  font-size: 1.85rem;
+  line-height: 1.5;
+}
+
+#letter-section .letter p {
+  font-size: .92rem;
+  line-height: 1.6;
+}
+
+#letter-section .message-box h3 {
+  font-size: 2.5rem;
+  line-height: 1.5;
+}
+
+#letter-section .letter-signoff {
+  font-size: 1.05rem;
+  line-height: 2;
+}
+
+.bn-script {
+  font-size: 2rem;
+  line-height: 1.4;
+}
 
 /* WISH CARDS */
 
@@ -424,7 +502,8 @@ footer {
   .flip-front h3 { font-size: 1.05rem; }
   .flip-back { font-size: .85rem; padding: 12px; }
   .welcome-card { padding: 40px 17px; }
-  .message-box { padding: 23px 17px; }
+  .message-box { padding: 25px 20px; }
+  .corner-note { left: 14px; bottom: 14px; font-size: 1.25rem; }
   .envelope-wrap { transform: scale(.85); margin: 20px auto; }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -449,18 +528,20 @@ footer {
 <!-- WELCOME -->
 
 <section id="welcome">
+  <div class="corner-note">Compliment from Nafu 💌</div>
+
   <div class="welcome-card glass">
-    <div class="sparkle">✨ 🌙 ✨</div>
+    <div class="sparkle">🎆 ✨ 🎇</div>
     <div class="eyebrow">A little surprise for</div>
 
     <h1 class="script">Favuuu 💗</h1>
 
-    <h2>Something Special Awaits...</h2>
+    <h2>Happy New Year 2027! 🎆</h2>
 
     <p class="subtitle">
-      A new year is about to begin, and I have
-      a little collection of wishes and happiness
-      waiting just for you.
+      Wishing you a very Happy New Year, Favuuu! May 2027 bring you
+      endless joy, good health, and countless reasons to smile.
+      I also have a little surprise waiting just for you...
     </p>
 
     <button class="primary-btn" onclick="startSurprise()">
@@ -475,54 +556,63 @@ footer {
 
 <!-- LETTER -->
 
-<section id="letter-section" class="hidden">
-  <div class="eyebrow">A little something from the heart</div>
-  <h2 class="section-heading">A Letter For You 💌</h2>
+<section id="letter-section" class="hidden" lang="bn">
+  <div class="eyebrow">হৃদয় থেকে একটু মনের কথা</div>
+  <h2 class="section-heading">তোমার জন্য একটি চিঠি 💌</h2>
 
-  <p>There's something I wanted to tell you...</p>
+  <p>তোমাকে কিছু কথা বলার ছিল...</p>
 
   <div class="envelope-wrap" id="envelope"
        role="button" tabindex="0"
-       aria-label="Open the letter"
+       aria-label="চিঠিটি খুলুন"
        onclick="openLetter()"
        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
     <div class="envelope"></div>
     <div class="flap"></div>
     <div class="letter">
-      <span>Dear Favuuu,</span>
-      <p>A little message is waiting inside...</p>
+      <span>প্রিয় ফাভু,</span>
+      <p>শুভ নববর্ষ! নাফুর পাঠানো একটা বিশেষ চিঠি তোমার জন্য...</p>
     </div>
   </div>
 
-  <p id="openHint" style="font-size:.85rem">
-    👆 Tap the envelope to open
+  <p id="openHint" style="font-size:.9rem">
+    👆 এনভেলপে ট্যাপ করে চিঠিটা খুলে ফেলো
   </p>
 
   <div class="message-box glass hidden" id="messageBox">
-    <h3>Dear Favuuu 💗</h3>
+    <h3>প্রিয় ফাভু 💗</h3>
 
     <p>
-      Before this new year begins, I just want to say
-      how wonderful it is to have a friend like you.
-      Thank you for being such a lovely person.
+      শুভ নববর্ষ ২০২৭, ফাভু! 🎉
       <br><br>
-      May this year bring you endless happiness,
-      beautiful opportunities, peaceful days,
-      exciting adventures and countless reasons to smile.
+      নতুন বছর শুরুর আগে তোমাকে একটা কথা বলতে চাই — তোমার মতো একজন ভালো
+      বন্ধু পাওয়া সত্যিই অনেক বড় পাওয়া। তোমার হাসি, ভালোমন্দের কথাবার্তা
+      আর ছোট ছোট মুহূর্তগুলো সাধারণ দিনগুলোকেও অনেক সুন্দর করে তোলে।
+      তোমাকে বন্ধু হিসেবে পেয়ে আমি সত্যিই কৃতজ্ঞ।
       <br><br>
-      Keep believing in yourself, keep shining,
-      and never forget how amazing you are.
+      তুমি যে সব ভালোবাসা, সহযোগিতা আর হাসি সবার মাঝে ছড়িয়ে দাও, তার জন্য
+      অনেক অনেক ধন্যবাদ। আর কঠিন কোনো দিনে নিজেকে একা মনে করার কোনো কারণ
+      নেই, কারণ তোমার পাশে একজন বন্ধু হিসেবে আমি সবসময় থাকব।
       <br><br>
-      I hope every little dream in your heart
-      finds its way into reality.
+      নতুন এই ২০২৭ সালটা হোক তোমার জন্য আরও বেশি সুন্দর। তোমার শরীর ভালো
+      থাকুক, মনে প্রশান্তি থাকুক, আর তুমি যা কিছু স্বপ্ন দেখো সেগুলো একে
+      একে সত্যি হোক। তোমার পরিশ্রম আর মেধা যেন তোমাকে নতুন নতুন সাফল্যের
+      দিকে নিয়ে যায়।
       <br><br>
-      Wishing you a year as beautiful as your smile! 🌸
+      সবসময় এভাবেই হাসখুশি থেকো, নিজেকে বিশ্বাস রাখো আর নিজের মতো করে
+      আলো ছড়িয়ে দাও। আমাদের এই বন্ধুত্ব যেন আরও অনেক বছর এভাবেই থেকে যায়,
+      আর একসাথে হাসার মুহূর্তগুলো কখনো শেষ না হয়! 🌸✨
     </p>
+
+    <div class="letter-signoff">
+      শুভ নববর্ষের অনেক শুভকামনা নিয়ে,<br>
+      তোমার বন্ধু, <span class="bn-script">নাফু</span> 💌
+    </div>
   </div>
 
   <button class="primary-btn hidden" id="nextLetter"
           style="margin-top:25px" onclick="showSection('wishes')">
-    Discover Your Wishes 🌷
+    তোমার শুভকামনাগুলো দেখো 🌷
   </button>
 </section>
 
@@ -640,7 +730,7 @@ footer {
 
     <p style="font-size:.9rem">
       With lots of good wishes,<br>
-      From your friend 💌
+      Your friend, Nafu 💌
     </p>
 
     <button class="primary-btn" onclick="celebrate()">
@@ -683,14 +773,14 @@ function openLetter() {
   document.getElementById('envelope').classList.add('open');
 
   document.getElementById('openHint').textContent =
-    'Your special message is opening... 💗';
+    'তোমার জন্য চিঠিটা খুলছে... 💗';
 
   setTimeout(() => {
     document.getElementById('messageBox').classList.remove('hidden');
     document.getElementById('nextLetter').classList.remove('hidden');
 
     document.getElementById('openHint').textContent =
-      'A little message, just for you 🌷';
+      'শুধু তোমার জন্য একটু মনের কথা 🌷';
   },1000);
 }
 
