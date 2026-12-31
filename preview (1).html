@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dff0">
+<title>Happy New Year Favuuu 💗</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f5b6d5;
+  --lavender: #c8b5f5;
+  --purple: #8666bd;
+  --deep: #604a88;
+  --white: #fffaff;
+  --text: #614d73;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg,#fff0f7,#eee5ff,#fceafa);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+button { font: inherit; cursor: pointer; }
+
+button:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 4px;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp linear forwards;
+  opacity: 0;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .8; }
+  85% { opacity: .7; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+section {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.hidden { display: none !important; }
+
+.glass {
+  background: rgba(255,255,255,.57);
+  border: 1px solid rgba(255,255,255,.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 15px 55px rgba(137,100,165,.12);
+  border-radius: 28px;
+}
+
+.eyebrow {
+  font-size: .8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--purple);
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  color: #a56da8;
+}
+
+h1,h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* WELCOME */
+
+#welcome {
+  background:
+    radial-gradient(ellipse at 20% 20%,#f7cde7 0%,transparent 40%),
+    radial-gradient(ellipse at 80% 80%,#d7c8ff 0%,transparent 45%);
+}
+
+.welcome-card {
+  width: min(600px,100%);
+  padding: 55px 25px;
+  animation: appear 1.2s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.welcome-card h1 {
+  font-size: clamp(2.5rem,8vw,5rem);
+  margin: 20px 0 5px;
+  color: #91649f;
+}
+
+.welcome-card .script {
+  font-size: clamp(2rem,6vw,3.5rem);
+}
+
+.subtitle {
+  max-width: 390px;
+  margin: 18px auto 28px;
+  line-height: 1.9;
+  font-size: 1rem;
+}
+
+.primary-btn {
+  border: none;
+  border-radius: 50px;
+  padding: 15px 30px;
+  color: white;
+  font-weight: 800;
+  background: linear-gradient(120deg,#df91c2,#a38bdf);
+  box-shadow: 0 8px 25px rgba(168,116,189,.3);
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(168,116,189,.4);
+}
+
+.sparkle {
+  font-size: 1.5rem;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  to { opacity: .35; transform: scale(.8); }
+}
+
+/* LETTER */
+
+#letter-section {
+  background: linear-gradient(145deg,#fce9f5,#ede5ff);
+}
+
+.section-heading {
+  font-size: clamp(2rem,6vw,3.2rem);
+  color: #9069a7;
+  margin: 15px 0;
+}
+
+.envelope-wrap {
+  width: min(370px,90vw);
+  height: 245px;
+  position: relative;
+  margin: 35px auto 15px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: absolute;
+  inset: 30px 0 0;
+  height: 200px;
+  background: linear-gradient(135deg,#eab5d9,#c6b5f2);
+  border-radius: 10px;
+  box-shadow: 0 15px 35px rgba(139,98,166,.2);
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-left: 185px solid transparent;
+  border-right: 185px solid transparent;
+  border-bottom: 130px solid #d8b6e8;
+  z-index: 3;
+}
+
+.envelope:after {
+  content: "💗";
+  position: absolute;
+  z-index: 5;
+  top: 90px;
+  left: calc(50% - 19px);
+  font-size: 38px;
+}
+
+.flap {
+  position: absolute;
+  left: 0;
+  top: 30px;
+  width: 0;
+  height: 0;
+  border-left: 185px solid transparent;
+  border-right: 185px solid transparent;
+  border-top: 120px solid #f1c4e1;
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 4;
+}
+
+.envelope-wrap.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.letter {
+  position: absolute;
+  z-index: 2;
+  background: #fffaff;
+  width: 86%;
+  left: 7%;
+  bottom: 12px;
+  min-height: 155px;
+  padding: 20px 15px;
+  border-radius: 8px;
+  transition: transform 1s ease;
+}
+
+.envelope-wrap.open .letter {
+  transform: translateY(-155px);
+}
+
+.letter span {
+  font-family: 'Great Vibes',cursive;
+  font-size: 2rem;
+  color: #b16ba2;
+}
+
+.letter p {
+  font-size: .85rem;
+  margin-top: 8px;
+}
+
+.message-box {
+  width: min(650px,100%);
+  padding: 30px;
+  margin-top: 15px;
+  line-height: 2;
+  animation: appear .8s ease both;
+}
+
+.message-box h3 {
+  font-family: 'Great Vibes',cursive;
+  font-size: 2.5rem;
+  color: #b16ba2;
+  margin-bottom: 12px;
+}
+
+.message-box p { font-size: 1rem; }
+
+/* WISH CARDS */
+
+#wishes {
+  background: linear-gradient(145deg,#f7eafa,#fce8f3);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 22px;
+  width: min(750px,100%);
+  margin-top: 35px;
+}
+
+.flip-card {
+  height: 220px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,.flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(141,105,167,.12);
+}
+
+.flip-front {
+  background: rgba(255,255,255,.78);
+  border: 1px solid white;
+}
+
+.flip-front .emoji {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+}
+
+.flip-front h3 {
+  font-family: 'Playfair Display',serif;
+  font-size: 1.3rem;
+  color: #986ca5;
+}
+
+.flip-front small {
+  margin-top: 10px;
+  opacity: .7;
+}
+
+.flip-back {
+  background: linear-gradient(135deg,#e7c1e7,#d1c5fa);
+  color: #624d7e;
+  transform: rotateY(180deg);
+  line-height: 1.8;
+  font-weight: 700;
+}
+
+/* ENDING */
+
+#ending {
+  background:
+    radial-gradient(ellipse at 50% 20%,#ebc6ed,transparent 50%),
+    linear-gradient(135deg,#fce6f2,#e9e2ff);
+}
+
+.ending-card {
+  padding: 45px 25px;
+  width: min(650px,100%);
+}
+
+.ending-card h1 {
+  font-size: clamp(2.5rem,9vw,5rem);
+  color: #9d6ba6;
+  margin: 20px 0;
+}
+
+.ending-card .script {
+  font-size: clamp(2.4rem,8vw,4rem);
+}
+
+.ending-card p {
+  line-height: 2;
+  margin: 15px auto;
+  max-width: 440px;
+}
+
+.ending-emoji {
+  font-size: 3rem;
+  animation: twinkle 1.5s infinite alternate;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 20px;
+  font-size: .8rem;
+  opacity: .7;
+}
+
+/* MUSIC BUTTON */
+
+.music-btn {
+  position: fixed;
+  z-index: 10;
+  right: 18px;
+  top: 18px;
+  border: 1px solid white;
+  background: rgba(255,255,255,.8);
+  color: #91649f;
+  padding: 11px 16px;
+  border-radius: 30px;
+  box-shadow: 0 5px 20px #b69acb33;
+}
+
+@media(max-width:500px) {
+  .cards { gap: 12px; }
+  .flip-card { height: 190px; }
+  .flip-front .emoji { font-size: 2.6rem; }
+  .flip-front h3 { font-size: 1.05rem; }
+  .flip-back { font-size: .85rem; padding: 12px; }
+  .welcome-card { padding: 40px 17px; }
+  .message-box { padding: 23px 17px; }
+  .envelope-wrap { transform: scale(.85); margin: 20px auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles" aria-hidden="true"></div>
+
+<button class="music-btn" id="musicBtn" aria-label="Play background music">
+  🎵 Music OFF
+</button>
+
+<!-- WELCOME -->
+
+<section id="welcome">
+  <div class="welcome-card glass">
+    <div class="sparkle">✨ 🌙 ✨</div>
+    <div class="eyebrow">A little surprise for</div>
+
+    <h1 class="script">Favuuu 💗</h1>
+
+    <h2>Something Special Awaits...</h2>
+
+    <p class="subtitle">
+      A new year is about to begin, and I have
+      a little collection of wishes and happiness
+      waiting just for you.
+    </p>
+
+    <button class="primary-btn" onclick="startSurprise()">
+      Open Your Surprise ✨
+    </button>
+
+    <p style="margin-top:25px;font-size:.8rem">
+      Made with lots of good wishes 🌷
+    </p>
+  </div>
+</section>
+
+<!-- LETTER -->
+
+<section id="letter-section" class="hidden">
+  <div class="eyebrow">A little something from the heart</div>
+  <h2 class="section-heading">A Letter For You 💌</h2>
+
+  <p>There's something I wanted to tell you...</p>
+
+  <div class="envelope-wrap" id="envelope"
+       role="button" tabindex="0"
+       aria-label="Open the letter"
+       onclick="openLetter()"
+       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
+    <div class="envelope"></div>
+    <div class="flap"></div>
+    <div class="letter">
+      <span>Dear Favuuu,</span>
+      <p>A little message is waiting inside...</p>
+    </div>
+  </div>
+
+  <p id="openHint" style="font-size:.85rem">
+    👆 Tap the envelope to open
+  </p>
+
+  <div class="message-box glass hidden" id="messageBox">
+    <h3>Dear Favuuu 💗</h3>
+
+    <p>
+      Before this new year begins, I just want to say
+      how wonderful it is to have a friend like you.
+      Thank you for being such a lovely person.
+      <br><br>
+      May this year bring you endless happiness,
+      beautiful opportunities, peaceful days,
+      exciting adventures and countless reasons to smile.
+      <br><br>
+      Keep believing in yourself, keep shining,
+      and never forget how amazing you are.
+      <br><br>
+      I hope every little dream in your heart
+      finds its way into reality.
+      <br><br>
+      Wishing you a year as beautiful as your smile! 🌸
+    </p>
+  </div>
+
+  <button class="primary-btn hidden" id="nextLetter"
+          style="margin-top:25px" onclick="showSection('wishes')">
+    Discover Your Wishes 🌷
+  </button>
+</section>
+
+<!-- WISH CARDS -->
+
+<section id="wishes" class="hidden">
+  <div class="eyebrow">Four little wishes for you</div>
+  <h2 class="section-heading">Your 2027 Wishes 🌸</h2>
+  <p>Tap each card to reveal a little wish!</p>
+
+  <div class="cards">
+
+    <div class="flip-card" tabindex="0" role="button"
+         aria-label="Reveal happiness wish"
+         onclick="flipCard(this)"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard(this)}">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">🌸</div>
+          <h3>Happiness</h3>
+          <small>Tap to reveal ✨</small>
+        </div>
+        <div class="flip-back">
+          May every day give you a new reason
+          to smile and feel happy.
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" tabindex="0" role="button"
+         aria-label="Reveal success wish"
+         onclick="flipCard(this)"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard(this)}">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">⭐</div>
+          <h3>Success</h3>
+          <small>Tap to reveal ✨</small>
+        </div>
+        <div class="flip-back">
+          May your hard work pay off
+          and all your dreams get closer.
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" tabindex="0" role="button"
+         aria-label="Reveal peace wish"
+         onclick="flipCard(this)"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard(this)}">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">🦋</div>
+          <h3>Peace</h3>
+          <small>Tap to reveal ✨</small>
+        </div>
+        <div class="flip-back">
+          May your heart find peace,
+          your mind find calm,
+          and your days find balance.
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" tabindex="0" role="button"
+         aria-label="Reveal beautiful memories wish"
+         onclick="flipCard(this)"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard(this)}">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">🌷</div>
+          <h3>Memories</h3>
+          <small>Tap to reveal ✨</small>
+        </div>
+        <div class="flip-back">
+          May this year be filled with
+          beautiful moments worth remembering.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="primary-btn" style="margin-top:40px"
+          onclick="showSection('ending')">
+    One Last Surprise 🎆
+  </button>
+</section>
+
+<!-- FINAL -->
+
+<section id="ending" class="hidden">
+  <div class="ending-card glass">
+    <div class="ending-emoji">🎆 ✨ 🎀</div>
+
+    <div class="script">A fresh beginning...</div>
+
+    <h1>HAPPY NEW YEAR</h1>
+
+    <div class="script">2027 💗</div>
+
+    <p>
+      Dear Favuuu, may this new chapter bring
+      you beautiful surprises, wonderful people,
+      exciting experiences and unforgettable moments.
+    </p>
+
+    <p style="font-weight:800;color:#9d6ba6">
+      Keep shining, keep smiling and keep being YOU! 🌸
+    </p>
+
+    <div style="font-size:2rem;margin:25px">
+      💗 🌷 🦋 ✨
+    </div>
+
+    <p style="font-size:.9rem">
+      With lots of good wishes,<br>
+      From your friend 💌
+    </p>
+
+    <button class="primary-btn" onclick="celebrate()">
+      Celebrate Again 🎉
+    </button>
+  </div>
+</section>
+
+<footer>
+  A little digital gift for Favuuu · Happy New Year 2027 💗
+</footer>
+
+<script>
+
+// SECTION NAVIGATION
+
+function showSection(id) {
+  document.querySelectorAll('section').forEach(section => {
+    section.classList.add('hidden');
+  });
+
+  document.getElementById(id).classList.remove('hidden');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function startSurprise() {
+  showSection('letter-section');
+}
+
+// ENVELOPE ANIMATION
+
+let letterOpened = false;
+
+function openLetter() {
+  if(letterOpened) return;
+
+  letterOpened = true;
+
+  document.getElementById('envelope').classList.add('open');
+
+  document.getElementById('openHint').textContent =
+    'Your special message is opening... 💗';
+
+  setTimeout(() => {
+    document.getElementById('messageBox').classList.remove('hidden');
+    document.getElementById('nextLetter').classList.remove('hidden');
+
+    document.getElementById('openHint').textContent =
+      'A little message, just for you 🌷';
+  },1000);
+}
+
+// FLIP CARDS
+
+function flipCard(card) {
+  card.classList.toggle('flipped');
+
+  card.setAttribute(
+    'aria-pressed',
+    card.classList.contains('flipped') ? 'true' : 'false'
+  );
+}
+
+// FLOATING PARTICLES
+
+const particleContainer = document.getElementById('particles');
+
+const symbols = ['💗','✨','🌸','⭐','🦋','💕'];
+
+function createParticle() {
+  const particle = document.createElement('span');
+
+  particle.className = 'particle';
+
+  particle.textContent =
+    symbols[Math.floor(Math.random()*symbols.length)];
+
+  particle.style.left = Math.random()*100 + 'vw';
+
+  particle.style.fontSize = (12+Math.random()*18)+'px';
+
+  const duration = 7+Math.random()*9;
+
+  particle.style.animationDuration = duration+'s';
+
+  particleContainer.appendChild(particle);
+
+  setTimeout(() => particle.remove(),duration*1000);
+}
+
+setInterval(createParticle,500);
+
+// ORIGINAL SOFT INSTRUMENTAL USING WEB AUDIO
+
+let audioContext = null;
+let musicPlaying = false;
+let musicTimer = null;
+let noteIndex = 0;
+
+const musicButton = document.getElementById('musicBtn');
+
+const melody = [
+  [261.63,329.63,392.00],
+  [293.66,349.23,440.00],
+  [261.63,329.63,392.00],
+  [220.00,293.66,349.23],
+  [246.94,329.63,392.00],
+  [293.66,349.23,440.00],
+  [261.63,329.63,392.00],
+  [196.00,261.63,329.63]
+];
+
+function playChord(frequencies) {
+  if(!audioContext || !musicPlaying) return;
+
+  frequencies.forEach((frequency,index) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0,audioContext.currentTime);
+
+    gain.gain.linearRampToValueAtTime(
+      index===0 ? .035 : .018,
+      audioContext.currentTime+.3
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioContext.currentTime+2.8
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+3);
+  });
+}
+
+function toggleMusic() {
+  if(!audioContext) {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if(!AudioContextClass) {
+      musicButton.textContent = 'Music unavailable';
+      return;
+    }
+
+    audioContext = new AudioContextClass();
+  }
+
+  if(!musicPlaying) {
+    audioContext.resume();
+
+    musicPlaying = true;
+
+    musicButton.textContent = '🎵 Music ON';
+
+    playChord(melody[noteIndex]);
+
+    musicTimer = setInterval(() => {
+      noteIndex = (noteIndex+1)%melody.length;
+      playChord(melody[noteIndex]);
+    },2400);
+
+  } else {
+    musicPlaying = false;
+
+    clearInterval(musicTimer);
+
+    musicButton.textContent = '🎵 Music OFF';
+  }
+}
+
+musicButton.addEventListener('click',toggleMusic);
+
+// CELEBRATION
+
+function celebrate() {
+  for(let i=0;i<35;i++) {
+    setTimeout(createParticle,i*70);
+  }
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+</script>
+
+</body>
+</html>
